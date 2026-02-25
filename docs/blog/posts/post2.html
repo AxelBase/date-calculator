@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AxelBase | Date Calculator</title>
+    <link rel="icon" href="../../AxelLab-Logo.ico" />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="../../_app/immutable/entry/start.Dd7r2gHn.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CrC2zb7Z.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/C0eIbm1t.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BwBLku8I.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.BBaA2vWW.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DLAIhxGI.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BXDrn52d.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/U89Lw9DZ.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/B4-BDN6A.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.CUqLI-pN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/1y_Ytdqz.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Bf9pX0qM.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DsZZc24M.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DXTDWnib.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/6.Cxryz45O.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DdPJkoyK.js" rel="modulepreload">
+		<!--1apmzc4--><meta name="description" content="Understand the precise logic used to calculate the number of days between any two dates, including how leap years and month lengths are handled automatically."/> <meta property="og:title" content="The Logic Behind Calculating Days Between Dates | Date Calculator Blog"/> <meta property="og:description" content="Understand the precise logic used to calculate the number of days between any two dates, including how leap years and month lengths are handled automatically."/> <meta property="og:url" content="../../blog/posts/post2"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>The Logic Behind Calculating Days Between Dates | Date Calculator Blog</title>
+		<link href="../../_app/immutable/assets/0.B_rBjkHE.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/6.DPAaSvw3.css" rel="stylesheet">
+  </head>
+  <body data-bs-theme="light">
+    <div style="display: contents"><!--[--><!--[--><!--[--><header class="fixed-top p-3 w-100" style="z-index: 1040;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center shadow-sm" style="max-width: 1150px;"><div class="d-flex align-items-center gap-3"><a href="../../" class="d-flex align-items-center gap-2 text-decoration-none"><img src="../../AxelLab-Logo.ico" alt="Logo" class="logo-img svelte-12qhfyh" style="height: 35px;"/> <span class="fw-bold fs-5 d-none d-md-inline" style="color: var(--ruby-red);">AxelBase</span></a> <div class="position-relative"><button class="bmac-button d-flex align-items-center gap-2 text-white border-0 px-3 py-2 rounded-pill shadow-sm svelte-12qhfyh" aria-label="Support options"><i class="bi bi-cup-hot-fill"></i> <span class="d-none d-sm-inline fw-semibold small">Buy me a Coffee</span></button> <!--[!--><!--]--></div></div> <ul class="nav d-none d-lg-flex align-items-center gap-2 m-0"><li><a class="nav-link-custom svelte-12qhfyh" href="../../">Home</a></li> <li><a class="nav-link-custom svelte-12qhfyh" href="../../#about">About</a></li> <li><a class="nav-link-custom svelte-12qhfyh" href="../../#how-to">How to use</a></li> <li><a class="nav-link-custom svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li class="ms-2"><a class="btn btn-ruby btn-sm px-3" href="../../blog">Blog</a></li></ul> <button class="btn-theme-toggle svelte-12qhfyh" aria-label="Toggle Theme"><!--[!--><i class="bi bi-moon-stars-fill"></i><!--]--></button></nav></header> <main class="pt-5 mt-4"><!--[--><!--[--><div class="container fade-in post-layout svelte-1apmzc4"><div class="breadcrumbs svelte-1apmzc4"><a href="../../blog" class="svelte-1apmzc4">Blog</a> <span class="svelte-1apmzc4">/</span> <p class="svelte-1apmzc4">The Logic Behind Calculating Days Between Dates</p></div> <article class="prose svelte-1apmzc4"><h1 class="svelte-1apmzc4">The Logic Behind Calculating Days Between Dates</h1> <p class="post-meta svelte-1apmzc4">Published: February 12, 2026</p> <p class="svelte-1apmzc4">Calculating the number of days between two dates seems simple until you consider real calendar complexity. The Simple Date Calculator uses the browser's built-in Date object to perform this task correctly every time, avoiding the pitfalls of manual counting or simplistic approximations.</p> <p class="svelte-1apmzc4">The core method subtracts one date from another to get the difference in milliseconds, then divides by the number of milliseconds in a day. This produces an exact count because the Date constructor normalizes all input to UTC internally before performing arithmetic. The final step takes the floor of that value and returns the absolute number so order does not matter.</p> <h2 class="svelte-1apmzc4">Handling Edge Cases</h2> <p class="svelte-1apmzc4">When dates fall on the same day, the result is zero. Crossing month boundaries is seamless because the Date object knows each month has the correct number of days. The most important complexity arises with leap years. If the range includes February twenty-ninth in a leap year, that extra day is automatically included in the total. The calculator defaults to excluding the end date, which aligns with how most people count elapsed days in practice.</p> <h2 class="svelte-1apmzc4">Why Not Count Manually?</h2> <p class="svelte-1apmzc4">Manual methods often fail because humans forget to account for varying month lengths or misjudge leap status. For spans longer than a few months the probability of error grows quickly. By relying on the native Date API, the tool eliminates guesswork and guarantees mathematical correctness across any valid Gregorian date range.</p> <h2 class="svelte-1apmzc4">Practical Implications</h2> <p class="svelte-1apmzc4">This logic supports accurate duration tracking in countless scenarios. Event planners determine exact lead times. Financial analysts compute interest periods. Medical professionals track treatment durations. In each case, even a single missed leap day or incorrect month rollover would produce wrong results, potentially causing significant problems. The calculator removes that risk entirely.</p> <p class="svelte-1apmzc4">Because everything runs in the browser, users get immediate answers without waiting for server processing or risking data exposure. The combination of simplicity, accuracy, and privacy makes this approach ideal for everyday date questions that demand trust.</p></article></div><!--]--><!--]--></main> <footer class="glass border-top py-3 mt-5"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small opacity-75"><span>© 2026 AxelBase Date Calculator</span> <div class="d-flex gap-3 mt-2 mt-md-0"><a href="../../privacy" class="text-decoration-none text-reset">Privacy</a> <a href="../../terms" class="text-decoration-none text-reset">Terms</a></div></div></footer><!--]--><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_k4f1qo = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/date-calculator"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.Dd7r2gHn.js"),
+						import("../../_app/immutable/entry/app.BBaA2vWW.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 6],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

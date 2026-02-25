@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AxelBase | Date Calculator</title>
+    <link rel="icon" href="../../AxelLab-Logo.ico" />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="../../_app/immutable/entry/start.Dd7r2gHn.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CrC2zb7Z.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/C0eIbm1t.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BwBLku8I.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.BBaA2vWW.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DLAIhxGI.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BXDrn52d.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/U89Lw9DZ.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/B4-BDN6A.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.CUqLI-pN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/1y_Ytdqz.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Bf9pX0qM.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DsZZc24M.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DXTDWnib.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/9.BpMNDRFt.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DdPJkoyK.js" rel="modulepreload">
+		<!--1li990r--><meta name="description" content="Learn how subtracting days works in the Simple Date Calculator, correctly moving backward through months and years while respecting all calendar rules and leap year adjustments."/> <meta property="og:title" content="Subtracting Days: Backward Calendar Navigation | Date Calculator Blog"/> <meta property="og:description" content="Learn how subtracting days works in the Simple Date Calculator, correctly moving backward through months and years while respecting all calendar rules and leap year adjustments."/> <meta property="og:url" content="../../blog/posts/post5"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>Subtracting Days: Backward Calendar Navigation | Date Calculator Blog</title>
+		<link href="../../_app/immutable/assets/0.B_rBjkHE.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/9.DusCdK2j.css" rel="stylesheet">
+  </head>
+  <body data-bs-theme="light">
+    <div style="display: contents"><!--[--><!--[--><!--[--><header class="fixed-top p-3 w-100" style="z-index: 1040;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center shadow-sm" style="max-width: 1150px;"><div class="d-flex align-items-center gap-3"><a href="../../" class="d-flex align-items-center gap-2 text-decoration-none"><img src="../../AxelLab-Logo.ico" alt="Logo" class="logo-img svelte-12qhfyh" style="height: 35px;"/> <span class="fw-bold fs-5 d-none d-md-inline" style="color: var(--ruby-red);">AxelBase</span></a> <div class="position-relative"><button class="bmac-button d-flex align-items-center gap-2 text-white border-0 px-3 py-2 rounded-pill shadow-sm svelte-12qhfyh" aria-label="Support options"><i class="bi bi-cup-hot-fill"></i> <span class="d-none d-sm-inline fw-semibold small">Buy me a Coffee</span></button> <!--[!--><!--]--></div></div> <ul class="nav d-none d-lg-flex align-items-center gap-2 m-0"><li><a class="nav-link-custom svelte-12qhfyh" href="../../">Home</a></li> <li><a class="nav-link-custom svelte-12qhfyh" href="../../#about">About</a></li> <li><a class="nav-link-custom svelte-12qhfyh" href="../../#how-to">How to use</a></li> <li><a class="nav-link-custom svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li class="ms-2"><a class="btn btn-ruby btn-sm px-3" href="../../blog">Blog</a></li></ul> <button class="btn-theme-toggle svelte-12qhfyh" aria-label="Toggle Theme"><!--[!--><i class="bi bi-moon-stars-fill"></i><!--]--></button></nav></header> <main class="pt-5 mt-4"><!--[--><!--[--><div class="container fade-in post-layout svelte-1li990r"><div class="breadcrumbs svelte-1li990r"><a href="../../blog" class="svelte-1li990r">Blog</a> <span class="svelte-1li990r">/</span> <p class="svelte-1li990r">Subtracting Days: Backward Calendar Navigation</p></div> <article class="prose svelte-1li990r"><h1 class="svelte-1li990r">Subtracting Days: Backward Calendar Navigation</h1> <p class="post-meta svelte-1li990r">Published: February 20, 2026</p> <p class="svelte-1li990r">Subtracting days from a date is the mirror image of addition, but it requires careful handling to avoid landing on invalid dates. The Simple Date Calculator makes this process seamless by decrementing the day count while automatically borrowing from previous months when necessary. Enter any starting date and the number of days to go back, and the result is always a valid calendar date.</p> <p class="svelte-1li990r">The mechanism starts by reducing the day component. If the result would go below one, it borrows an entire month and sets the day to the last valid day of the previous month. This continues backward through months and years as needed. For example, subtracting five days from March third in a non-leap year correctly results in February twenty-sixth.</p> <h2 class="svelte-1li990r">Dealing with Short Months</h2> <p class="svelte-1li990r">February presents the biggest challenge because of its variable length. The calculator knows whether the previous February had twenty-eight or twenty-nine days based on leap year status. It never produces an invalid date like February thirtieth. Similarly, when moving from March to February or from any thirty-one-day month to one with thirty days, the day count adjusts naturally.</p> <h2 class="svelte-1li990r">Year Rollovers in Reverse</h2> <p class="svelte-1li990r">Subtracting enough days to cross into the previous year is handled without issue. December becomes November, and January of one year becomes December of the year before. Leap year detection applies in reverse as well, ensuring February twenty-ninth only appears when the target year qualifies as a leap year.</p> <h2 class="svelte-1li990r">Common Applications</h2> <p class="svelte-1li990r">Backward calculation is useful in many situations. Determining how many days ago an event occurred. Calculating expiration dates by counting backward from a deadline. Figuring out start dates for notice periods or probationary terms. In historical research or genealogy, users can quickly find dates a certain number of days before a known event. The tool provides instant clarity in all these cases.</p> <p class="svelte-1li990r">Running entirely in the browser, the subtraction feature gives users privacy and speed. There is no need to trust external services with personal dates. The result appears immediately, allowing quick verification against known reference points or further experimentation with different day counts.</p></article></div><!--]--><!--]--></main> <footer class="glass border-top py-3 mt-5"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small opacity-75"><span>© 2026 AxelBase Date Calculator</span> <div class="d-flex gap-3 mt-2 mt-md-0"><a href="../../privacy" class="text-decoration-none text-reset">Privacy</a> <a href="../../terms" class="text-decoration-none text-reset">Terms</a></div></div></footer><!--]--><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_k4f1qo = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/date-calculator"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.Dd7r2gHn.js"),
+						import("../../_app/immutable/entry/app.BBaA2vWW.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 9],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

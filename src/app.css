@@ -1,0 +1,89 @@
+:root {
+  --ruby-red: #721422;
+  --ruby-accent: #a51d31;
+  --primary-bg: #fffafa;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(114, 20, 34, 0.1);
+  --text-main: #2d3436;
+  --blob-1: #fdf2f4;
+  --blob-2: #fff5f6;
+  --radius-bubbly: 24px;
+}
+
+[data-bs-theme="dark"] {
+  --primary-bg: #1a0508;
+  --glass-bg: rgba(45, 10, 15, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-main: #f8f9fa;
+  --blob-1: #3d0b13;
+  --blob-2: #2d080e;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-main);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Animated Background Blobs --- */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(100px);
+  opacity: 0.5;
+  animation: float 20s infinite alternate ease-in-out;
+}
+body::before { background: var(--blob-1); top: -10%; left: -10%; }
+body::after { background: var(--blob-2); bottom: -10%; right: -10%; animation-delay: -5s; }
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 40px) scale(1.1); }
+}
+
+/* --- Glassmorphism --- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.glass-card {
+  border-radius: var(--radius-bubbly);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(114, 20, 34, 0.15);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--ruby-red), var(--ruby-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-ruby {
+  background: var(--ruby-red);
+  color: white;
+  border-radius: 50px;
+  padding: 10px 25px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-ruby:hover {
+  background: var(--ruby-accent);
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(114, 20, 34, 0.3);
+}
